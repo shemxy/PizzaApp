@@ -1,17 +1,45 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.css';
-import App from './App';
-import reportWebVitals from './reportWebVitals';
+import React from "react";
+import ReactDOM from "react-dom/client";
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
-root.render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>
-);
+function Pizza() { 
+  return (
+    <div>
+      <h1>Shem's Pizzeria</h1> 
+      <PizzaImage pizza="/pizza.jpg" />
+      <Details
+        name="Italian Pizza" 
+        ingredients="Tomato sauce, Olives, Chicken, Greens"
+        price = "10" />
+      <p></p>
+      <PizzaImage pizza="/sausagepizza.png" />
+      <Details 
+        name="Sausage Pizza" 
+        ingredients="Tomato sauce, Onions, Sausage, Parsley" 
+        price = "12"
+      />
+    </div>
+  ); 
+}
 
-// If you want to start measuring performance in your app, pass a function
-// to log results (for example: reportWebVitals(console.log))
-// or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
-reportWebVitals();
+function Details({ name, ingredients, price}) {
+  return (
+    <div>
+      <h2>{name}</h2>
+      <p>{ingredients}</p>
+      <p>{price}</p>
+    </div>
+  );
+}
+
+function PizzaImage({ pizza }) {
+  return (
+    <img 
+      src={pizza} 
+      alt="Pizza" 
+      width="300"
+    />
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById("root"));
+root.render(<Pizza />);
